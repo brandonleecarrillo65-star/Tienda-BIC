@@ -1,0 +1,332 @@
+<html>
+<head>
+<title>tienda de productos de limpieza</title>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="img/favicon2.jpeg">
+<meta name="riewport" content="width= device-witch">
+
+</head>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background: var(--light); color: var(--dark); margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; display: grid; grid-template-columns: 1fr 350px; gap: 20px; }
+        
+        h1, h2 { border-bottom: 2px solid var(--primary); padding-bottom: 10px; }
+
+        /* Productos */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+        .product-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }
+        
+        /* Botones */
+        button { background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        button:hover { opacity: 0.8; }
+        button.secondary { background: var(--secondary); }
+
+        /* Carrito e Historial */
+        .panel { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .item-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9em; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        
+        .history-item { margin-bottom: 15px; padding: 10px; background: #f1f5f9; border-left: 4px solid var(--primary); font-size: 0.85em; }
+        
+        .total-box { font-weight: bold; font-size: 1.2em; margin: 15px 0; text-align: right; }
+        
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    
+    </style>
+
+<body style="background-image: url(img/fondo.jpeg);
+background-position: center;
+background-repeat: no-repeat;
+background-size: cover;
+background-attachment: fixed">
+<center>
+<image src="img/logotipo2.PNG" width="275">
+    <h1>Tienda todo Clean</h1>
+
+    <div class="container">
+        <section>
+            <h2>Productos</h2>
+            <div class="products-grid">
+                <div class="product-card"> 
+                <img src="img/antigrasa.jpeg" width="50" height="50">
+                    <p>antigrasa</p>
+                    <p><strong>Q20.00</strong></p>
+                    <button onclick="agregarAlCarrito('antigrasa', 20.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/axion.jpeg" width="50" height="50">
+                    <p>jabon axion</p>
+                    <p><strong>Q13.50</strong></p>
+                    <button onclick="agregarAlCarrito('jabon axion', 13.50)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/basurera.jpeg" width="50" height="50">
+                    <p>basurero</p>
+                    <p><strong>Q75.00</strong></p>
+                    <button onclick="agregarAlCarrito('basurero', 75.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/bolsas.jpeg" width="50" height="50">
+                    <p>bolsas de basura</p>
+                    <p><strong>Q50.00</strong></p>
+                    <button onclick="agregarAlCarrito('bolsas de basura', 50.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/cepillo.jpeg" width="50" height="50">
+                    <p>cepillo</p>
+                    <p><strong>Q10.00</strong></p>
+                    <button onclick="agregarAlCarrito('cepillo', 10.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/cepillo2.jpeg" width="50" height="50">
+                    <p>cepillo con agarradero</p>
+                    <p><strong>Q10.00</strong></p>
+                    <button onclick="agregarAlCarrito('cepillo con agarradero', 10.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/cloro.jpeg" width="50" height="50">
+                    <p>bote de cloro</p>
+                    <p><strong>Q25.50</strong></p>
+                    <button onclick="agregarAlCarrito('cloro', 25.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/cubeta.jpeg" width="50" height="50">
+                    <p>cubeta</p>
+                    <p><strong>Q25.00</strong></p>
+                    <button onclick="agregarAlCarrito('cubeta', 25.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/detergente .jpeg" width="50" height="50">
+                    <p>detergente</p>
+                    <p><strong>Q22.00</strong></p>
+                    <button onclick="agregarAlCarrito('detergente', 22.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/downy.jpeg" width="50" height="50">
+                    <p>downy</p>
+                    <p><strong>Q25.00</strong></p>
+                    <button onclick="agregarAlCarrito('downy', 25.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/esponja.jpeg" width="50" height="50">
+                    <p>esponja</p>
+                    <p><strong>Q7.00</strong></p>
+                    <button onclick="agregarAlCarrito('esponja', 7.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/fabuloso.jpeg" width="50" height="50">
+                    <p>fabuloso</p>
+                    <p><strong>Q25.00</strong></p>
+                    <button onclick="agregarAlCarrito('fabuloso', 25.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/fabuloso2.jpeg" width="50" height="50">
+                    <p>fabuloso fragancia</p>
+                    <p><strong>Q25.00</strong></p>
+                    <button onclick="agregarAlCarrito('fabuloso fragancia', 25.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/glades.jpeg" width="50" height="50">
+                    <p>aerosol glades</p>
+                    <p><strong>Q20.00</strong></p>
+                    <button onclick="agregarAlCarrito('aerosol glades', 20.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/glade2.jpeg" width="50" height="50">
+                    <p>fragancia glades</p>
+                    <p><strong>Q20.00</strong></p>
+                    <button onclick="agregarAlCarrito('fragancia glades', 20.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/guantes.jpeg" width="50" height="50">
+                    <p>guantes de limpieza</p>
+                    <p><strong>Q30.00</strong></p>
+                    <button onclick="agregarAlCarrito('guantes', 30.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/limpiador de inodoro.jpeg" width="50" height="50">
+                    <p>limpiador de inodoro</p>
+                    <p><strong>Q20.00</strong></p>
+                    <button onclick="agregarAlCarrito('limpiador de inodoro', 20.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/mr siga.jpeg" width="50" height="50">
+                    <p>esponja mr siga</p>
+                    <p><strong>Q25.00</strong></p>
+                    <button onclick="agregarAlCarrito('esponja mr siga', 25.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/papel .jpeg" width="50" height="50">
+                    <p>royo de papel</p>
+                    <p><strong>Q15.00</strong></p>
+                    <button onclick="agregarAlCarrito('royo de papel', 15.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/pato baño.jpeg" width="50" height="50">
+                    <p>detergente pato bano</p>
+                    <p><strong>Q22.00</strong></p>
+                    <button onclick="agregarAlCarrito('detergente pato baño', 22.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/recogedor.jpeg" width="50" height="50">
+                    <p>recojedor de basura</p>
+                    <p><strong>Q35.00</strong></p>
+                    <button onclick="agregarAlCarrito('recojedor', 35.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/rinzo.jpeg" width="50" height="50">
+                    <p>rinzo</p>
+                    <p><strong>22.00</strong></p>
+                    <button onclick="agregarAlCarrito('rinzo', 22.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/sacudidor.jpeg" width="50" height="50">
+                    <p>sacudidor</p>
+                    <p><strong>Q19.00</strong></p>
+                    <button onclick="agregarAlCarrito('sacudidor', 19.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/soft rose.jpeg" width="50" height="50">
+                    <p>soft rose fragancia</p>
+                    <p><strong>Q70.00</strong></p>
+                    <button onclick="agregarAlCarrito('soft rose', 70.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/toallas.jpeg" width="50" height="50">
+                    <p>toalla</p>
+                    <p><strong>Q25.00</strong></p>
+                    <button onclick="agregarAlCarrito('Toalla', 25.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/trapeador.jpeg" width="50" height="50">
+                    <p>Trapeador/p>
+                    <p><strong>Q15.00</strong></p>
+                    <button onclick="agregarAlCarrito('Trapeador', 15.00)">Agregar</button>
+                </div>
+                <div class="product-card">
+                <img src="img/vanish.jpeg" width="50" height="50">
+                    <p>vanish</p>
+                    <p><strong>20.00</strong></p>
+                    <button onclick="agregarAlCarrito('vanish', 20)">Agregar</button>
+                </div>
+            </div>
+
+            <h2>Historial de Compras</h2>
+            <div id="historial" class="panel">
+                <p>No hay compras registradas.</p>
+            </div>
+            <button class="secondary" onclick="limpiarHistorial()" style="margin-top: 10px;">Borrar Historial</button>
+        </section>
+
+        <aside>
+            <div class="panel">
+                <h2>Tu Carrito</h2>
+                <div id="carrito-items">
+                    <p>El carrito está vacío.</p>
+                </div>
+                <div class="total-box">Total: Q<span id="total-precio">0</span></div>
+                <button style="width: 100%; padding: 15px;" onclick="finalizarCompra()">Finalizar Compra</button>
+            </div>
+        </aside>
+    </div>
+    <script>
+            let carrito = [];
+        let historial = JSON.parse(localStorage.getItem('historial_compras')) || [];
+
+        // 1. Agregar productos
+        function agregarAlCarrito(nombre, precio) {
+            carrito.push({ nombre, precio });
+            renderizarCarrito();
+        }
+
+        // 2. Dibujar el carrito en pantalla
+        function renderizarCarrito() {
+            const contenedor = document.getElementById('carrito-items');
+            const totalTxt = document.getElementById('total-precio');
+            
+            if (carrito.length === 0) {
+                contenedor.innerHTML = '<p>El carrito está vacío.</p>';
+                totalTxt.innerText = '0';
+                return;
+            }
+
+            contenedor.innerHTML = '';
+            let total = 0;
+
+            carrito.forEach((item, index) => {
+                total += item.precio;
+                contenedor.innerHTML += `
+                    <div class="item-row">
+                        <span>${item.nombre}</span>
+                        <span>Q${item.precio} <button onclick="eliminarDelCarrito(${index})" style="background:red; padding: 2px 6px;">x</button></span>
+                    </div>
+                `;
+            });
+
+            totalTxt.innerText = total;
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            renderizarCarrito();
+        }
+
+        // 3. Finalizar compra y guardar en historial
+        function finalizarCompra() {
+            if (carrito.length === 0) return alert("El carrito está vacío");
+
+            const total = carrito.reduce((sum, item) => sum + item.precio, 0);
+            const nuevaCompra = {
+                fecha: new Date().toLocaleString(),
+                productos: [...carrito],
+                total: total
+            };
+
+            historial.push(nuevaCompra);
+            localStorage.setItem('historial_compras', JSON.stringify(historial));
+            
+            carrito = []; // Vaciar carrito
+            renderizarCarrito();
+            renderizarHistorial();
+            alert("¡Compra realizada con éxito!");
+        }
+
+        // 4. Dibujar el historial
+        function renderizarHistorial() {
+            const contenedor = document.getElementById('historial');
+            if (historial.length === 0) {
+                contenedor.innerHTML = '<p>No hay compras registradas.</p>';
+                return;
+            }
+
+            contenedor.innerHTML = '';
+            historial.reverse().forEach(compra => {
+                const listaNombres = compra.productos.map(p => p.nombre).join(', ');
+                contenedor.innerHTML += `
+                    <div class="history-item">
+                        <strong>Fecha:</strong>${compra.fecha}<br>
+                        <strong>Productos:</strong>${listaNombres}<br>
+                        <strong>Total:</strong>Q${compra.total}
+                    </div>
+                `;
+            });
+        }
+
+        function limpiarHistorial() {
+            localStorage.removeItem('historial_compras');
+            historial = [];
+            renderizarHistorial();
+        }
+
+        // Cargar historial al iniciar
+        renderizarHistorial();
+    </script>
+    Derechos de Autor: Brandon e Ines
+</body>
+</html>
